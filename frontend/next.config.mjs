@@ -6,6 +6,9 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Emit a self-contained server bundle (.next/standalone) so the Docker image
+  // can run `node server.js` without the full node_modules tree. See frontend/Dockerfile.
+  output: 'standalone',
   // The backend (FastAPI) is reached via NEXT_PUBLIC_API_BASE; no rewrites needed
   // for REST. WebSocket connections go direct to NEXT_PUBLIC_WS_BASE.
   //

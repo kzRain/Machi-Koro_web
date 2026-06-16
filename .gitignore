@@ -6,3 +6,7 @@
 __pycache__/
 *.pyc
 .coverage
+
+# Build/deploy artifacts
+.wrangler/
+site/
